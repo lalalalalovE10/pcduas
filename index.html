@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151d">
+  <title>PIXELAB — Digital Image Processing Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="PIXELAB home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span>PIXELAB<small>IMAGE PROCESSING LAB</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span> Overview</button>
+        <button class="nav-link" data-view="edge"><span class="nav-icon">◫</span> Edge detection <span class="nav-tag">CORE</span></button>
+        <button class="nav-link" data-view="compression"><span class="nav-icon">▧</span> Compression</button>
+        <button class="nav-link" data-view="guide"><span class="nav-icon">⌘</span> Algorithm guide</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div><span>LOCAL PROCESSING</span>
+        <p>Gambar diproses di browser kamu. File tidak diunggah ke server.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span>PIXELAB</span><b>/</b><span id="crumb-current">Overview</span></div>
+        <div class="topbar-right"><span class="live-dot"></span> BROWSER-BASED LAB <span class="topbar-version">v1.0</span></div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="eyebrow"><span class="eyebrow-line"></span> DIGITAL IMAGE PROCESSING</div>
+          <h1>See the image<br><em>beneath the image.</em></h1>
+          <p class="hero-copy">Eksplorasi algoritma pengolahan citra melalui eksperimen visual yang interaktif. Unggah gambar, jalankan metode, lalu bandingkan hasilnya.</p>
+          <button class="button button-primary" data-goto="edge">Mulai eksperimen <span>↗</span></button>
+          <div class="hero-stats">
+            <div><strong>02</strong><span>EDGE OPERATORS</span></div>
+            <div><strong>02</strong><span>LOSSLESS METHODS</span></div>
+            <div><strong>01</strong><span>LOSSY DEMO</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-grid"></div><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+            <div class="art-cross">+</div><div class="art-coord">FIG 01 / PIXEL ANALYSIS</div>
+            <div class="art-wave"></div>
+          </div>
+        </div>
+        <div class="section-heading">
+          <div><div class="eyebrow">LAB MODULES</div><h2>Choose your experiment</h2></div>
+          <span class="muted mono">03 MODULES AVAILABLE</span>
+        </div>
+        <div class="module-grid">
+          <button class="module-card" data-goto="edge">
+            <div class="module-top"><span class="module-index">01 / REQUIRED</span><span class="module-arrow">↗</span></div>
+            <div class="module-graphic edge-graphic"><div class="edge-square"></div><div class="edge-square second"></div><div class="edge-scan"></div></div>
+            <h3>Edge detection</h3><p>Bandingkan Sobel dan Prewitt untuk menemukan perubahan intensitas pada citra.</p>
+            <div class="module-foot"><span>SOBEL · PREWITT</span><span>OPEN MODULE →</span></div>
+          </button>
+          <button class="module-card" data-goto="compression">
+            <div class="module-top"><span class="module-index">02 / BONUS</span><span class="module-arrow">↗</span></div>
+            <div class="module-graphic compression-graphic"><div class="compression-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>01001101</span></div>
+            <h3>Image compression</h3><p>Pelajari trade-off lossy dan lossless melalui DCT, quantization, RLE, dan Huffman.</p>
+            <div class="module-foot"><span>DCT · RLE · HUFFMAN</span><span>OPEN MODULE →</span></div>
+          </button>
+          <button class="module-card" data-goto="guide">
+            <div class="module-top"><span class="module-index">03 / REFERENCE</span><span class="module-arrow">↗</span></div>
+            <div class="module-graphic guide-graphic"><div class="guide-lines"><i></i><i></i><i></i><i></i><i></i></div><span>ƒ(x,y)</span></div>
+            <h3>Algorithm guide</h3><p>Ringkasan konsep, rumus, dan keterbatasan untuk membantu persiapan presentasi.</p>
+            <div class="module-foot"><span>THEORY & FORMULAS</span><span>OPEN MODULE →</span></div>
+          </button>
+        </div>
+        <footer class="footer"><span>PIXELAB / PCD UAS</span><span>BUILT FOR EXPERIMENTATION <b>✳</b></span></footer>
+      </section>
+
+      <section class="view" id="view-edge">
+        <div class="page-heading">
+          <div><div class="eyebrow">MODULE 01 / REQUIRED</div><h1>Edge <em>detection.</em></h1><p>Deteksi perubahan intensitas untuk mengekstraksi batas objek dari citra.</p></div>
+          <span class="pill"><span class="live-dot"></span> PIXEL PROCESSING</span>
+        </div>
+        <div class="workspace-grid">
+          <section class="panel upload-panel">
+            <div class="panel-heading"><div><span class="panel-number">01</span><h2>Input image</h2></div><span class="mini-label">SOURCE</span></div>
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="image-input" accept="image/*" hidden>
+              <div class="upload-symbol">↥</div><strong>Drop an image here</strong><span>atau <button class="text-button" id="browse-image">browse files</button></span>
+              <small>PNG, JPG, WEBP · maksimal 15 MB</small>
+            </div>
+            <div class="sample-row"><span class="mini-label">QUICK TEST</span><button class="sample-btn" data-sample="shapes">Geometric shapes</button><button class="sample-btn" data-sample="gradient">Gradient</button></div>
+            <div class="source-preview hidden" id="source-preview-wrap">
+              <div class="preview-head"><span id="source-name">image.png</span><button id="clear-image" class="icon-button" title="Hapus gambar">×</button></div>
+              <canvas id="source-canvas" aria-label="Gambar asli"></canvas>
+              <div class="image-meta"><span id="source-dimensions">—</span><span id="source-size">—</span></div>
+            </div>
+            <div class="empty-note" id="source-empty">Pilih gambar atau contoh untuk memulai analisis.</div>
+          </section>
+          <section class="panel control-panel">
+            <div class="panel-heading"><div><span class="panel-number">02</span><h2>Parameters</h2></div><span class="mini-label">CONFIG</span></div>
+            <label class="field-label" for="edge-method">Algorithm</label>
+            <div class="select-wrap"><select id="edge-method"><option value="compare">Compare both methods</option><option value="sobel">Sobel operator</option><option value="prewitt">Prewitt operator</option></select><span>⌄</span></div>
+            <div class="control-divider"></div>
+            <div class="range-heading"><label for="threshold">Edge threshold</label><output id="threshold-value">70</output></div>
+            <input type="range" id="threshold" min="0" max="255" value="70">
+            <div class="range-scale"><span>0 · sensitive</span><span>255 · strict</span></div>
+            <p class="field-help">Threshold menentukan magnitudo gradien minimum yang dianggap sebagai tepi.</p>
+            <label class="toggle-row"><span><strong>Binary output</strong><small>Hasil hitam-putih berdasarkan threshold</small></span><input type="checkbox" id="binary-output"><i class="toggle"></i></label>
+            <button class="button button-primary full-button" id="run-edge" disabled>Run edge detection <span>↗</span></button>
+            <div class="processing-status" id="edge-status">Menunggu gambar input…</div>
+          </section>
+        </div>
+        <section class="panel results-panel">
+          <div class="panel-heading"><div><span class="panel-number">03</span><h2>Results & comparison</h2></div><button class="button button-secondary button-small" id="download-all" disabled>↓ Download results</button></div>
+          <div class="results-grid">
+            <div class="result-card original-result"><div class="result-title"><span>01</span> Original image <span class="result-state">INPUT</span></div><div class="canvas-stage"><canvas id="result-original"></canvas><div class="result-placeholder" id="placeholder-original">Your image<br>will appear here</div></div><div class="result-caption" id="caption-original">Belum ada gambar.</div></div>
+            <div class="result-card"><div class="result-title"><span>02</span> Sobel operator <span class="result-state">GRADIENT</span></div><div class="canvas-stage"><canvas id="result-sobel"></canvas><div class="result-placeholder" id="placeholder-sobel">Awaiting<br>processing</div></div><div class="result-caption" id="caption-sobel">Kernel 3 × 3 · Gradient magnitude</div><button class="download-link" data-download="sobel" disabled>↓ Download Sobel</button></div>
+            <div class="result-card"><div class="result-title"><span>03</span> Prewitt operator <span class="result-state">GRADIENT</span></div><div class="canvas-stage"><canvas id="result-prewitt"></canvas><div class="result-placeholder" id="placeholder-prewitt">Awaiting<br>processing</div></div><div class="result-caption" id="caption-prewitt">Kernel 3 × 3 · Gradient magnitude</div><button class="download-link" data-download="prewitt" disabled>↓ Download Prewitt</button></div>
+          </div>
+          <div class="comparison-note"><span class="note-icon">i</span><p><strong>How to read this:</strong> Sobel memberi bobot lebih besar pada piksel tengah sehingga cenderung lebih halus terhadap noise. Prewitt memakai bobot seragam pada arah tetangganya. Hasil aktual bergantung pada citra dan threshold.</p></div>
+        </section>
+        <footer class="footer"><span>PIXELAB / EDGE DETECTION</span><span>GRAYSCALE → GRADIENT → THRESHOLD <b>✳</b></span></footer>
+      </section>
+
+      <section class="view" id="view-compression">
+        <div class="page-heading">
+          <div><div class="eyebrow">MODULE 02 / BONUS</div><h1>Image <em>compression.</em></h1><p>Eksplorasi cara representasi data dapat diperkecil—dengan atau tanpa kehilangan informasi.</p></div>
+          <span class="pill">LOSSY + LOSSLESS</span>
+        </div>
+        <div class="tab-row"><button class="tab active" data-compression-tab="lossy">01 / Lossy · DCT demo</button><button class="tab" data-compression-tab="lossless">02 / Lossless · RLE & Huffman</button></div>
+        <div class="compression-view active" id="lossy-view">
+          <div class="compression-layout">
+            <section class="panel">
+              <div class="panel-heading"><div><span class="panel-number">01</span><h2>DCT + quantization</h2></div><span class="mini-label">LOSSY</span></div>
+              <p class="panel-intro">Demo edukatif DCT 2D pada blok grayscale 8×8, diikuti quantization. Ini bukan encoder JPEG lengkap.</p>
+              <div class="dropzone compact-drop" id="lossy-dropzone"><input type="file" id="lossy-input" accept="image/*" hidden><div class="upload-symbol">↥</div><strong>Choose image for DCT</strong><span>atau <button class="text-button" id="browse-lossy">browse files</button></span></div>
+              <div class="range-heading"><label for="quant-level">Quantization strength</label><output id="quant-value">12</output></div>
+              <input type="range" id="quant-level" min="1" max="40" value="12">
+              <div class="range-scale"><span>1 · higher detail</span><span>40 · more loss</span></div>
+              <button class="button button-primary full-button" id="run-lossy" disabled>Run DCT demo <span>↗</span></button>
+              <div class="metric-grid"><div><span>MSE</span><strong id="mse-value">—</strong></div><div><span>PSNR</span><strong id="psnr-value">—</strong></div></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><span class="panel-number">02</span><h2>Visual comparison</h2></div><span class="mini-label">8×8 BLOCKS</span></div>
+              <div class="lossy-results"><div><span class="mini-label">ORIGINAL</span><canvas id="lossy-original"></canvas></div><div><span class="mini-label">RECONSTRUCTED</span><canvas id="lossy-reconstructed"></canvas></div></div>
+              <div class="empty-note" id="lossy-empty">Unggah gambar untuk melihat hasil rekonstruksi DCT.</div>
+              <p class="field-help">MSE mengukur rata-rata kuadrat galat piksel; PSNR mengekspresikan kualitas rekonstruksi dalam dB. Metrik dihitung dari gambar grayscale yang dibandingkan.</p>
+            </section>
+          </div>
+          <div class="info-strip"><strong>JPEG in context</strong><p>JPEG klasik biasanya melakukan konversi warna, pemisahan blok 8×8, DCT, quantization, lalu pengodean entropi. Demo ini memperlihatkan inti DCT dan quantization, bukan seluruh standar JPEG.</p></div>
+        </div>
+        <div class="compression-view" id="lossless-view">
+          <div class="lossless-grid">
+            <section class="panel">
+              <div class="panel-heading"><div><span class="panel-number">01</span><h2>Test data</h2></div><span class="mini-label">INPUT</span></div>
+              <label class="field-label" for="lossless-input">Text or symbol sequence</label>
+              <textarea id="lossless-input" rows="4" maxlength="2000">AAAABBBCCDAAAAAABBBBBBBBBBBBBBBBB</textarea>
+              <div class="field-help">Untuk demonstrasi, algoritma mengompresi teks UTF-8. Hasilnya lossless: decoding harus mengembalikan teks yang sama persis.</div>
+              <label class="field-label" for="lossless-method">Method</label>
+              <div class="select-wrap"><select id="lossless-method"><option value="rle">Run-Length Encoding (RLE)</option><option value="huffman">Huffman Coding</option></select><span>⌄</span></div>
+              <button class="button button-primary full-button" id="run-lossless">Encode & decode <span>↗</span></button>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><span class="panel-number">02</span><h2>Encoding result</h2></div><span class="mini-label">OUTPUT</span></div>
+              <div class="encoding-box"><span class="mini-label">ENCODED REPRESENTATION</span><pre id="encoded-output">Jalankan encoding untuk melihat hasil.</pre></div>
+              <div class="metric-grid three"><div><span>INPUT BYTES</span><strong id="input-bytes">—</strong></div><div><span>OUTPUT BITS*</span><strong id="output-bits">—</strong></div><div><span>RATIO</span><strong id="compression-ratio">—</strong></div></div>
+              <div class="decode-status" id="decode-status">Belum diuji.</div>
+              <p class="field-help">*Ukuran payload teoritis yang dilaporkan belum memasukkan overhead metadata/tabel kode. Karena itu, ini bukan ukuran file kompresi mandiri yang lengkap.</p>
+            </section>
+          </div>
+          <div class="info-strip"><strong>Lossless ≠ always smaller</strong><p>RLE efisien untuk rentetan simbol berulang. Huffman memberikan kode pendek untuk simbol yang sering muncul. Jika data tidak cocok atau overhead tinggi, ukuran akhir dapat membesar.</p></div>
+        </div>
+        <footer class="footer"><span>PIXELAB / IMAGE COMPRESSION</span><span>REPRESENTATION MATTERS <b>✳</b></span></footer>
+      </section>
+
+      <section class="view" id="view-guide">
+        <div class="page-heading"><div><div class="eyebrow">MODULE 03 / REFERENCE</div><h1>Algorithm <em>guide.</em></h1><p>Ringkasan teori dan rumus yang digunakan di dalam PIXELAB.</p></div><span class="pill">QUICK REFERENCE</span></div>
+        <div class="guide-list">
+          <article class="guide-card"><div class="guide-index">01</div><div><div class="guide-kicker">EDGE DETECTION</div><h2>Sobel operator</h2><p>Operator turunan pertama yang memperkirakan gradien intensitas pada arah horizontal dan vertikal. Kernel Sobel memberi bobot 2 pada baris atau kolom tengah.</p><div class="formula">G = √(Gx² + Gy²)</div><p class="guide-foot">Kelebihan: respons gradien sederhana dan pembobotan tengah dapat memberi sedikit efek penghalusan. Batasan: sensitif terhadap noise dan threshold tetap memengaruhi hasil.</p></div></article>
+          <article class="guide-card"><div class="guide-index">02</div><div><div class="guide-kicker">EDGE DETECTION</div><h2>Prewitt operator</h2><p>Operator gradien dengan kernel 3×3 yang memakai bobot seragam pada tetangga di masing-masing arah. Magnitudo gradien dipakai untuk merepresentasikan kekuatan tepi.</p><div class="formula">G = √(Gx² + Gy²)</div><p class="guide-foot">Kelebihan: sederhana dan mudah dipahami. Batasan: tidak memberi bobot tambahan pada piksel tengah seperti Sobel; kualitas hasil bergantung pada citra.</p></div></article>
+          <article class="guide-card"><div class="guide-index">03</div><div><div class="guide-kicker">LOSSY COMPRESSION</div><h2>DCT & quantization</h2><p>DCT mengubah blok nilai piksel menjadi koefisien frekuensi. Quantization membagi koefisien dengan nilai kuantisasi lalu membulatkannya, sehingga informasi dapat hilang tetapi representasi menjadi lebih ringkas.</p><div class="formula">Q(u,v) = round(F(u,v) / q)</div><p class="guide-foot">Trade-off: quantization lebih kuat biasanya mengurangi detail dan meningkatkan galat. Implementasi demo ini tidak mencakup seluruh tahapan encoder JPEG standar.</p></div></article>
+          <article class="guide-card"><div class="guide-index">04</div><div><div class="guide-kicker">LOSSLESS COMPRESSION</div><h2>Run-Length Encoding</h2><p>RLE mengganti rentetan simbol yang sama dengan pasangan simbol dan jumlah pengulangannya. Cocok untuk data dengan banyak run berulang, tetapi tidak selalu efisien untuk teks acak.</p><div class="formula">AAAAABB → (A,5), (B,2)</div><p class="guide-foot">Decoding mengulang setiap simbol sesuai jumlahnya. Data hasil decoding harus identik dengan input.</p></div></article>
+          <article class="guide-card"><div class="guide-index">05</div><div><div class="guide-kicker">LOSSLESS COMPRESSION</div><h2>Huffman coding</h2><p>Huffman membangun kode prefix berdasarkan frekuensi simbol. Simbol yang lebih sering muncul biasanya mendapat kode lebih pendek, sehingga panjang bit rata-rata dapat berkurang.</p><div class="formula">L̄ = Σ pᵢ · lᵢ</div><p class="guide-foot">Decoding membutuhkan pohon atau tabel kode. Perhitungan payload pada demo tidak memasukkan overhead untuk menyimpan tabel kode, sehingga rasio ditampilkan sebagai estimasi teoretis.</p></div></article>
+        </div>
+        <footer class="footer"><span>PIXELAB / ALGORITHM GUIDE</span><span>UNDERSTAND THE PROCESS <b>✳</b></span></footer>
+      </section>
+    </main>
+  </div>
+  <script src="js/utils.js"></script>
+  <script src="js/edge-detection.js"></script>
+  <script src="js/compression.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
